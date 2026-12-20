@@ -216,6 +216,11 @@ nav a{border-radius:999px}
 .photo{overflow:visible}
 .photo img{border-radius:26px 26px 0 0}
 .price{z-index:4}
+
+/* customer fixes */
+.hero-stage{background:var(--plum2)}
+.shelf-labels{transition:opacity .35s,transform .35s}
+.shelf-labels.away{opacity:0;pointer-events:none;transform:translateY(-8px)}
 </style>
 </head>
 <body>
@@ -346,7 +351,7 @@ nav a{border-radius:999px}
     var open=d>=2&&d<=6&&mins>=600&&mins<1140;
     var tag=document.getElementById('status'),txt=document.getElementById('status-text');
     tag.classList.toggle('open',open);tag.classList.toggle('closed',!open);
-    txt.textContent=open?'Open now':'Closed now';
+    txt.textContent=open?'Open now · until 7 PM':(d>=2&&d<=6&&mins<600?'Closed · opens today 10 AM':(d>=2&&d<=5?'Closed · opens tomorrow 10 AM':'Closed · opens Tue 10 AM'));
   }
   status();setInterval(status,60000);
 
@@ -499,6 +504,19 @@ nav a{border-radius:999px}
 </script>
 <script>
 (function(){var st=document.getElementById('hero-stage');if(!st)return;var w=document.createElement('div');w.className='hero-clip';while(st.firstChild)w.appendChild(st.firstChild);st.appendChild(w);})();
+</script>
+<script>
+(function(){
+ var shelf=document.getElementById('shelf-labels'),visit=document.querySelector('.visit-sec');
+ if(shelf&&visit&&'IntersectionObserver' in window){
+  new IntersectionObserver(function(es){es.forEach(function(e){shelf.classList.toggle('away',e.isIntersecting)})},{rootMargin:'-70px 0px 0px 0px'}).observe(visit);
+ }
+ document.querySelectorAll('.cat').forEach(function(b){b.addEventListener('click',function(){
+  var menu=document.querySelector('.menu-sec');if(!menu||!shelf)return;
+  var top=menu.getBoundingClientRect().top+window.scrollY-70;
+  if(window.scrollY>top+40)window.scrollTo({top:top,behavior:'smooth'});
+ })});
+})();
 </script>
 </body>
 </html>
