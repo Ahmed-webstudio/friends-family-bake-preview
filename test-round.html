@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Friends &amp; Family Bake — Filipino Bakery, Victoria BC</title>
-<meta name="theme-color" content="#2E1745">
+<meta name="theme-color" content="#26113D">
 <meta name="description" content="Friends &amp; Family Bake — Filipino bakery in Fan Tan Alley, Victoria BC. Ensaymada, ube rolls, Spanish bread and more. Tue–Sat, 10 AM – 7 PM.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232E1745'/%3E%3Ccircle cx='32' cy='14' r='5' fill='%23FFC91F'/%3E%3Ctext x='32' y='50' font-family='Arial Black,Arial' font-size='30' font-weight='900' fill='%23FFC91F' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +86,7 @@ h2 .hl{color:var(--yellow)}
 .price{position:absolute;right:10px;bottom:-13px;background:var(--yellow);color:var(--plum);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17.5px;padding:6px 13px 6px 27px;border-radius:4px;border:2px solid var(--plum-deep);box-shadow:0 5px 12px rgba(0,0,0,.35)}
 .price::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--plum)}
 .tagbody{position:relative;display:flex;flex-direction:column;gap:5px;padding:24px 15px 16px;flex:1}
-.tagbody::before{content:"";position:absolute;top:0;left:12px;right:12px;border-top:2px dashed #B99B6B}
+.tagbody::before{content:"";position:absolute;top:0;left:12px;right:12px;border-top:2px dashed #9B7BC0}
 .iname{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(16px,4.4vw,19px);line-height:1.18;min-height:2.36em}
 .ing{font-size:13.5px;font-weight:500;line-height:1.5;color:var(--muted)}
 .menu-note{color:var(--cream);font-weight:500;font-size:15px;line-height:1.6;margin-top:30px;max-width:560px}
@@ -111,11 +111,11 @@ figcaption{font-weight:700;font-size:15px;text-align:center;padding-top:9px;colo
 .vcard h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;margin-bottom:12px;color:var(--ink)}
 .vcard p,.vcard li{color:#33204A;font-weight:500;font-size:16px}
 .vcard ul{list-style:none}
-.vcard li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:2px dashed #B99B6B}
+.vcard li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:2px dashed #9B7BC0}
 .vcard li:last-child{border-bottom:none}
 .vcard li b{color:var(--ink)}
 .vcard .contact{margin-top:12px;line-height:1.9}
-.vcard a.link{font-weight:800;color:var(--plum);text-decoration:underline;text-decoration-color:#8A5A00;text-decoration-thickness:3px;text-underline-offset:3px;overflow-wrap:anywhere}
+.vcard a.link{font-weight:800;color:var(--plum);text-decoration:underline;text-decoration-color:#B98A00;text-decoration-thickness:3px;text-underline-offset:3px;overflow-wrap:anywhere}
 .visit-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 footer{background:var(--yellow);color:var(--plum);border-top:4px solid var(--plum-deep);padding:34px 0 calc(34px + env(safe-area-inset-bottom))}
 footer .flogo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(20px,5.4vw,28px);line-height:1.05}
@@ -198,6 +198,11 @@ figure{flex:0 0 min(78%,340px);scroll-snap-align:center}
 .tag-photo{border-radius:22px}
 .sticker{border-radius:22px}.sticker img{border-radius:16px}
 .hero{border-radius:0 0 34px 34px;overflow:hidden}
+
+/* hero corner + colour harmony fix */
+nav a{border-radius:999px}
+.hero-stage{border-radius:26px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
+.hero-stage img{border-radius:18px;clip-path:inset(0 round 18px);backface-visibility:hidden}
 </style>
 </head>
 <body>
