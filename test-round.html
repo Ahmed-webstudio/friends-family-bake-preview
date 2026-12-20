@@ -508,8 +508,9 @@ nav a{border-radius:999px}
 <script>
 (function(){
  var shelf=document.getElementById('shelf-labels'),visit=document.querySelector('.visit-sec');
- if(shelf&&visit&&'IntersectionObserver' in window){
-  new IntersectionObserver(function(es){es.forEach(function(e){shelf.classList.toggle('away',e.isIntersecting)})},{rootMargin:'-70px 0px 0px 0px'}).observe(visit);
+ if(shelf&&visit){
+  var onScroll=function(){shelf.classList.toggle('away',visit.getBoundingClientRect().top<130)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
  }
  document.querySelectorAll('.cat').forEach(function(b){b.addEventListener('click',function(){
   var menu=document.querySelector('.menu-sec');if(!menu||!shelf)return;
