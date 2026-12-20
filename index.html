@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Friends &amp; Family Bake — Filipino Bakery, Victoria BC</title>
-<meta name="theme-color" content="#2E1745">
+<meta name="theme-color" content="#26113D">
 <meta name="description" content="Friends &amp; Family Bake — Filipino bakery in Fan Tan Alley, Victoria BC. Ensaymada, ube rolls, Spanish bread and more. Tue–Sat, 10 AM – 7 PM.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232E1745'/%3E%3Ccircle cx='32' cy='14' r='5' fill='%23FFC91F'/%3E%3Ctext x='32' y='50' font-family='Arial Black,Arial' font-size='30' font-weight='900' fill='%23FFC91F' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +86,7 @@ h2 .hl{color:var(--yellow)}
 .price{position:absolute;right:10px;bottom:-13px;background:var(--yellow);color:var(--plum);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17.5px;padding:6px 13px 6px 27px;border-radius:4px;border:2px solid var(--plum-deep);box-shadow:0 5px 12px rgba(0,0,0,.35)}
 .price::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--plum)}
 .tagbody{position:relative;display:flex;flex-direction:column;gap:5px;padding:24px 15px 16px;flex:1}
-.tagbody::before{content:"";position:absolute;top:0;left:12px;right:12px;border-top:2px dashed #B99B6B}
+.tagbody::before{content:"";position:absolute;top:0;left:12px;right:12px;border-top:2px dashed #9B7BC0}
 .iname{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(16px,4.4vw,19px);line-height:1.18;min-height:2.36em}
 .ing{font-size:13.5px;font-weight:500;line-height:1.5;color:var(--muted)}
 .menu-note{color:var(--cream);font-weight:500;font-size:15px;line-height:1.6;margin-top:30px;max-width:560px}
@@ -111,11 +111,11 @@ figcaption{font-weight:700;font-size:15px;text-align:center;padding-top:9px;colo
 .vcard h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;margin-bottom:12px;color:var(--ink)}
 .vcard p,.vcard li{color:#33204A;font-weight:500;font-size:16px}
 .vcard ul{list-style:none}
-.vcard li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:2px dashed #B99B6B}
+.vcard li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:2px dashed #9B7BC0}
 .vcard li:last-child{border-bottom:none}
 .vcard li b{color:var(--ink)}
 .vcard .contact{margin-top:12px;line-height:1.9}
-.vcard a.link{font-weight:800;color:var(--plum);text-decoration:underline;text-decoration-color:#8A5A00;text-decoration-thickness:3px;text-underline-offset:3px;overflow-wrap:anywhere}
+.vcard a.link{font-weight:800;color:var(--plum);text-decoration:underline;text-decoration-color:#B98A00;text-decoration-thickness:3px;text-underline-offset:3px;overflow-wrap:anywhere}
 .visit-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 footer{background:var(--yellow);color:var(--plum);border-top:4px solid var(--plum-deep);padding:34px 0 calc(34px + env(safe-area-inset-bottom))}
 footer .flogo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(20px,5.4vw,28px);line-height:1.05}
@@ -187,6 +187,47 @@ figure{flex:0 0 min(78%,340px);scroll-snap-align:center}
 .big-tag .fadeable{transition:opacity .22s ease,transform .22s ease}
 .big-tag.swap .fadeable{opacity:0;transform:translateY(5px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* rounded test */
+.item,.vcard{border-radius:26px}
+.photo{border-radius:26px 26px 0 0;overflow:hidden}
+.btn,.cat,.cat-ind{border-radius:999px}
+.eyebrow,.htag,.feat{border-radius:999px}
+.price,.tag-price{border-radius:999px;padding-left:26px}
+.big-tag{border-radius:30px}
+.tag-photo{border-radius:22px}
+.sticker{border-radius:22px}.sticker img{border-radius:16px}
+.hero{border-radius:0 0 34px 34px;overflow:hidden}
+
+/* hero corner + colour harmony fix */
+nav a{border-radius:999px}
+.hero-stage{border-radius:26px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
+.hero-stage img{border-radius:18px;clip-path:inset(0 round 18px);backface-visibility:hidden}
+
+/* hero clip wrapper fix */
+.hero-clip{position:absolute;inset:0;border-radius:18px;overflow:hidden;transform:translateZ(0)}
+
+/* hero fade only, no zoom, corners stay round */
+.hero-stage img.on{animation:heroFade 4.5s ease-in-out both}
+@keyframes heroFade{0%{opacity:0}28%{opacity:1}100%{opacity:1}}
+.hero-clip{-webkit-mask-image:radial-gradient(#fff,#fff);mask-image:radial-gradient(#fff,#fff)}
+
+/* price pill fully visible */
+.photo{overflow:visible}
+.photo img{border-radius:26px 26px 0 0}
+.price{z-index:4}
+
+/* customer fixes */
+.hero-stage{background:var(--plum2)}
+.shelf-labels{transition:opacity .35s,transform .35s}
+.shelf-labels.away{opacity:0;pointer-events:none;transform:translateY(-8px)}
+
+/* hero corners blend with cream frame */
+.hero-stage{background:var(--cream)}
+.hero-clip{background:var(--cream)}
+
+/* bold chevron arrow */
+.to-top{display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -287,7 +328,7 @@ figure{flex:0 0 min(78%,340px);scroll-snap-align:center}
   </div>
 </footer>
 
-<button type="button" class="to-top" id="to-top" aria-label="Back to top">&uarr;</button>
+<button type="button" class="to-top" id="to-top" aria-label="Back to top"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
 <div class="tag-wrap" id="tag-wrap" aria-hidden="true">
   <div class="scrim" id="scrim"></div>
   <div class="big-tag" role="dialog" aria-modal="true" aria-labelledby="tag-name">
@@ -317,7 +358,7 @@ figure{flex:0 0 min(78%,340px);scroll-snap-align:center}
     var open=d>=2&&d<=6&&mins>=600&&mins<1140;
     var tag=document.getElementById('status'),txt=document.getElementById('status-text');
     tag.classList.toggle('open',open);tag.classList.toggle('closed',!open);
-    txt.textContent=open?'Open now':'Closed now';
+    txt.textContent=open?'Open now · until 7 PM':(d>=2&&d<=6&&mins<600?'Closed · opens today 10 AM':(d>=2&&d<=5?'Closed · opens tomorrow 10 AM':'Closed · opens Tue 10 AM'));
   }
   status();setInterval(status,60000);
 
@@ -466,6 +507,23 @@ figure{flex:0 0 min(78%,340px);scroll-snap-align:center}
     if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)stepTag(dx<0?1:-1);
     else if(dy>80&&Math.abs(dy)>Math.abs(dx)*1.4&&bigTag.scrollTop<=0)closeTag();
   },{passive:true});
+})();
+</script>
+<script>
+(function(){var st=document.getElementById('hero-stage');if(!st)return;var w=document.createElement('div');w.className='hero-clip';while(st.firstChild)w.appendChild(st.firstChild);st.appendChild(w);})();
+</script>
+<script>
+(function(){
+ var shelf=document.getElementById('shelf-labels'),visit=document.querySelector('.visit-sec');
+ if(shelf&&visit){
+  var onScroll=function(){shelf.classList.toggle('away',visit.getBoundingClientRect().top<130)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+ }
+ document.querySelectorAll('.cat').forEach(function(b){b.addEventListener('click',function(){
+  var menu=document.querySelector('.menu-sec');if(!menu||!shelf)return;
+  var top=menu.getBoundingClientRect().top+window.scrollY-70;
+  if(window.scrollY>top+40)window.scrollTo({top:top,behavior:'smooth'});
+ })});
 })();
 </script>
 </body>
