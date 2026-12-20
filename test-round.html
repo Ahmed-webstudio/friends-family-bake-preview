@@ -203,6 +203,9 @@ figure{flex:0 0 min(78%,340px);scroll-snap-align:center}
 nav a{border-radius:999px}
 .hero-stage{border-radius:26px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
 .hero-stage img{border-radius:18px;clip-path:inset(0 round 18px);backface-visibility:hidden}
+
+/* hero clip wrapper fix */
+.hero-clip{position:absolute;inset:0;border-radius:18px;overflow:hidden;transform:translateZ(0)}
 </style>
 </head>
 <body>
@@ -483,6 +486,9 @@ nav a{border-radius:999px}
     else if(dy>80&&Math.abs(dy)>Math.abs(dx)*1.4&&bigTag.scrollTop<=0)closeTag();
   },{passive:true});
 })();
+</script>
+<script>
+(function(){var st=document.getElementById('hero-stage');if(!st)return;var w=document.createElement('div');w.className='hero-clip';while(st.firstChild)w.appendChild(st.firstChild);st.appendChild(w);})();
 </script>
 </body>
 </html>
