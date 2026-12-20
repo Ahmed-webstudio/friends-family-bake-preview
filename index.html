@@ -383,12 +383,12 @@ figure{flex:0 0 min(78%,340px);scroll-snap-align:center}
   if('IntersectionObserver' in window&&!reduced){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
-    })},{threshold:.08});
+    })},{threshold:.02,rootMargin:'0px 0px 12% 0px'});
     var itemIdx=0,cols=innerWidth>=760?3:2;
     reveals.forEach(function(el,i){
       if(el.classList.contains('item')){
         var row=Math.floor(itemIdx/cols),col=itemIdx%cols;itemIdx++;
-        el.style.transitionDelay=(Math.min(row,6)*90+col*45)+'ms';
+        el.style.transitionDelay=(Math.min(row,4)*35+col*20)+'ms';
       }else{
         el.style.transitionDelay=(Math.min(i%4,3)*60)+'ms';
       }
