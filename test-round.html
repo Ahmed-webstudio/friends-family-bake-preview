@@ -206,6 +206,11 @@ nav a{border-radius:999px}
 
 /* hero clip wrapper fix */
 .hero-clip{position:absolute;inset:0;border-radius:18px;overflow:hidden;transform:translateZ(0)}
+
+/* hero fade only, no zoom, corners stay round */
+.hero-stage img.on{animation:heroFade 4.5s ease-in-out both}
+@keyframes heroFade{0%{opacity:0}28%{opacity:1}100%{opacity:1}}
+.hero-clip{-webkit-mask-image:radial-gradient(#fff,#fff);mask-image:radial-gradient(#fff,#fff)}
 </style>
 </head>
 <body>
